@@ -1,0 +1,39 @@
+<div class="container">
+  <p>isLoading value: {{ isLoading }}</p>
+  <div class="header">
+    <h1>Employees</h1>
+    <button (click)="goToCreate()">Add Employee</button>
+  </div>
+
+  @if (isLoading) {
+    <p>Loading...</p>
+  } @else {
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Role</th>
+          <th>Department</th>
+          <th>Email</th>
+          <th>Salary (KSh)</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (emp of employees; track emp.id) {
+          <tr>
+            <td>{{ emp.name }}</td>
+            <td>{{ emp.role }}</td>
+            <td>{{ emp.department }}</td>
+            <td>{{ emp.email }}</td>
+            <td>{{ emp.salary }}</td>
+            <td>
+              <button (click)="goToEdit(emp.id)">Edit</button>
+              <button (click)="deleteEmployee(emp.id)" class="danger">Delete</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>
